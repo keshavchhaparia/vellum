@@ -81,6 +81,36 @@ comparison, report, or browser-based feedback loop.
    `vellum <html-file>` needs `--reopen` to resume it; respect that and
    don't reopen an unfinished session uninvited.
 
+## House style: blueprint (default)
+
+Every vellum page uses one look so pages are consistent. Inline
+`styles/blueprint.css` (in this repo) into the page's `<style>`; don't
+restyle per page.
+
+- **Top of the page:** a `.kicker` tag (what kind of page), an `h1` that
+  states the question or decision, a one-line `.sub`, and a `.src` line
+  saying where the data comes from.
+- **Body:** a `.frame` holding a 12-column `.grid` of lettered panels
+  (`<section class="panel s6"><header><span class="badge">A</span>Title
+  <span class="tagr">note</span></header><div class="body">…</div></section>`,
+  widths `s4`…`s12`). Letter panels A, B, C… in reading order so feedback
+  can say "panel C". The most important answer goes in panel A or B, above
+  the fold, so the reader sees it, the evidence and the warning at once.
+- **Warnings and key findings:** `.callout` (cream, orange rule, bold
+  first line). One idea per callout.
+- **Status:** colour by meaning only: `.ok` green, `.warn` orange, `.bad`
+  red, with ✓ / ! / ✗ marks or `.chip`s, so a colour-blind reader still
+  gets it.
+- **Tables only for real comparisons:** the same attributes across several
+  items (models × metrics, options × trade-offs). Everything else is a
+  short list, a callout, a diagram or a sentence. Don't turn every fact
+  into a table.
+- **Long evidence** (cases, logs, transcripts) goes below the panels in
+  `details.case` cards with an `.ok`/`.warn`/`.bad` edge, closed by
+  default, each opening to the evidence and the verdict.
+- **Small labels, ids and numbers** in `.mono`; body text stays sans.
+- End with a `.foot` line: generated time and the script that built it.
+
 ## Visual guidance
 
 - Use visual hierarchy to make the most important decisions, risks,

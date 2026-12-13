@@ -12,18 +12,25 @@ It does the same job as hosted "artifact review" tools, but:
 - **Zero runtime dependencies.** The whole thing is Node's built-in `http`,
   `fs`, `path`, `crypto`, `os`, and `child_process`. Nothing is fetched from
   npm at request time, so there's no supply chain to trust beyond this
-  repo's own ~800 lines.
-- **Nothing leaves your machine.** The server binds to `127.0.0.1` only.
-  There is no "share to a public URL" feature and no telemetry.
+  repo's own ~1,200 lines.
+- **Nothing leaves your machine.** The server binds to `127.0.0.1` by
+  default (`--lan` is opt-in). There is no "share to a public URL" feature
+  and no telemetry.
 - **MIT licensed**, small enough to read in one sitting.
 
 ## Install
 
+Not published to npm. Install from a clone, so the repo stays the live
+source:
+
 ```sh
-npm install -g vellum-review
-# or, without installing globally:
-npx vellum-review <file.html>
+git clone https://github.com/keshavchhaparia/vellum.git vellum-review
+cd vellum-review
+npm link          # puts `vellum` on PATH
+npm test          # end-to-end smoke test against a real daemon
 ```
+
+Requires Node 18 or later.
 
 ## Usage
 
@@ -87,6 +94,16 @@ vellum stop
   portable HTML file. Remote (`http(s)://`) references are left as-is.
 - The daemon self-stops after 30 minutes of inactivity, or immediately via
   `vellum stop`.
+
+## House style: blueprint
+
+Every vellum page uses one look so reviews read the same way.
+[`styles/blueprint.css`](./styles/blueprint.css) is the canonical
+stylesheet: inline it into the artifact's `<style>` rather than restyling
+per page. It lays the page out as lettered panels (A, B, C...) on a grid,
+so feedback can point at "panel C", with callouts for warnings and
+`.ok` / `.warn` / `.bad` status colours. [`SKILL.md`](./SKILL.md) has the
+full layout rules.
 
 ## Security posture
 
