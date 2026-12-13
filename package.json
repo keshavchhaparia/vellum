@@ -1,7 +1,7 @@
 {
   "name": "vellum-review",
   "version": "0.1.0",
-  "description": "Turn any HTML artifact into a local, in-browser review surface an agent can poll for annotations and feedback — zero runtime dependencies, everything stays on your machine.",
+  "description": "Turn any HTML artifact into a local, in-browser review surface an agent can poll for annotations and feedback \u2014 zero runtime dependencies, everything stays on your machine.",
   "license": "MIT",
   "author": "Keshav Chhaparia",
   "type": "commonjs",
@@ -13,6 +13,7 @@
     "bin",
     "src",
     "public",
+    "styles",
     "README.md",
     "SKILL.md",
     "LICENSE"
@@ -21,6 +22,7 @@
     "node": ">=18"
   },
   "scripts": {
+    "test": "node scripts/smoke-test.js",
     "smoke-test": "node scripts/smoke-test.js"
   },
   "keywords": [
